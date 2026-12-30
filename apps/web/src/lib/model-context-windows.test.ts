@@ -96,6 +96,8 @@ describe('getContextLimit', () => {
 describe('model windows from Claude Code model table', () => {
   it('gives 1M from the first request for the current models', () => {
     for (const m of [
+      'claude-opus-5-6',
+      'claude-sonnet-5-6',
       'claude-opus-5-5',
       'claude-fable-5-2',
       'claude-sonnet-5-5',

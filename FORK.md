@@ -36,7 +36,7 @@ Started 2026-11-10 as a quick install; made a proper fork on 2026-11-11.
    latest request, then start / now / peak and request count), read from `subagents/agent-*.jsonl` via `GET /api/sessions/{id}/subagents/context`, polled every 5 s on
    live sessions, cached per file (size + mtime).
 3. **Context window from the model** (`apps/web/src/lib/model-context-windows.ts`): models that are 1M natively in
-   Claude Code's model table (Opus 5.5/5/4.8/4.7, Sonnet 5.5/5, Haiku 5.5, Fable 5.2/5.1/5, Mythos 5.x) get 1M from
+   Claude Code's model table (Opus 5.6/5.5/5/4.8/4.7, Sonnet 5.6/5.5/5, Haiku 5.5, Fable 5.2/5.1/5, Mythos 5.x) get 1M from
    the first request; others keep upstream's rule. Autocompact reserve is a fixed 33k tokens.
 4. **Sub-agent cost** (list-price equivalent): background helpers report no usage to the parent transcript, so
    upstream showed $0.00. Each helper is now priced from its own transcript. Fable 5.2 and Haiku 5.5 added to

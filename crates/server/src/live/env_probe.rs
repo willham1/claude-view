@@ -15,6 +15,7 @@
 //!   `/bin/sleep`) return a blank env line — but Claude is a user binary
 //!   (Homebrew / ~/.bun/bin / /usr/local/bin), so SIP never applies to us.
 
+#[cfg(target_os = "macos")]
 use std::process::Command;
 
 /// Parsed TMUX env from a process.

@@ -210,6 +210,15 @@ Started 2026-11-10 as a quick install; made a proper fork on 2026-11-11.
     notice with no vulnerability and no fixed version, and claude-view uses chrono throughout (`deny.toml`). Undo it
     (drop the ignore) once chrono is replaced by jiff or time, here or upstream; check when merging upstream.
 
+19. **Security advisories (2026-12-30):** `Cargo.lock` only, four patch updates: serde_json 1.0.157 (RUSTSEC-2026-0649,
+    -0650, -0659), cookie 0.18.4 (-0594), curve25519-dalek 4.1.4 (-0620), url 2.5.9 (-0592). When merging upstream, keep
+    whichever versions are newer.
+
+20. **Pre-push checks pass on Linux (cloud sessions):** upstream's hook failed there on a macOS-only import
+    (`env_probe.rs`) and two tests (`plugins/tests.rs`, `proc_memory.rs`). App behaviour is unchanged. A Linux machine
+    also needs SQLite >= 3.54.0 (point `SQLITE3_LIB_DIR`, `SQLITE3_INCLUDE_DIR` and `LD_LIBRARY_PATH` at it) and
+    cargo-deny 0.20.2 (newer ones reject `git-fetch-with-cli` in `deny.toml`).
+
 ## Running it
 
 - Launcher scripts are in `fork/launcher/` and find the repo from their own location. They run read-only:

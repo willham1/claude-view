@@ -737,15 +737,13 @@ mod tests {
             format!("#!/bin/sh\nprintf '%0{}d' 0", payload_size),
         )
         .unwrap();
-        #[cfg(unix)]
-        {
-            use std::os::unix::fs::PermissionsExt;
-            std::fs::set_permissions(script.path(), std::fs::Permissions::from_mode(0o755))
-                .unwrap();
-        }
+
+        // Run through `sh` rather than executing the file: `script` is still open for
+        // writing, and Linux refuses to execute such a file (ETXTBSY, "Text file busy").
 
         // Method 1: piped stdout (may truncate for Node.js CLIs)
-        let piped_output = tokio::process::Command::new(script.path())
+        let piped_output = tokio::process::Command::new("/bin/sh")
+            .arg(script.path())
             .stdout(Stdio::piped())
             .stderr(Stdio::null())
             .output()
@@ -756,7 +754,8 @@ mod tests {
         let stdout_file = tempfile::NamedTempFile::new().unwrap();
         let stdout_fd: Stdio = stdout_file.as_file().try_clone().unwrap().into();
 
-        let mut child = tokio::process::Command::new(script.path())
+        let mut child = tokio::process::Command::new("/bin/sh")
+            .arg(script.path())
             .stdout(stdout_fd)
             .stderr(Stdio::null())
             .spawn()

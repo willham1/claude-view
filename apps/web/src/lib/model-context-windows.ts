@@ -6,15 +6,18 @@ const CONTEXT_1M = 1_000_000
  *
  * Source: the model table inside Claude Code 2.1.321 (the desktop app's
  * bundled CLI), where each of these has `context:{window:1e6,native_1m:!0}`.
+ * Opus 5.6 and Sonnet 5.6 came out later; theirs is from Anthropic's model list.
  * Models with a 200k window there (Opus 4.0–4.6, Sonnet 4.x, Haiku 4.5) are
  * left out on purpose: they reach 1M only with the `[1m]` opt-in, so for
  * them the fill-based guess below still applies.
  */
 const NATIVE_1M_MODELS = new Set([
+  'claude-opus-5-6',
   'claude-opus-5-5',
   'claude-opus-5',
   'claude-opus-4-8',
   'claude-opus-4-7',
+  'claude-sonnet-5-6',
   'claude-sonnet-5-5',
   'claude-sonnet-5',
   'claude-haiku-5-5',
